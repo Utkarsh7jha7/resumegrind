@@ -1,0 +1,423 @@
+/* =========================================================
+   ATS / resume upload page styles (loaded after style.css)
+   ========================================================= */
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Top-left logo and top-right username ---------- */
+.back,
+.who {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  padding: 20px 0;
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  mix-blend-mode: difference;
+  z-index: 40;
+}
+
+.back {
+  left: 4vw;
+}
+
+.who {
+  right: 4vw;
+  font-weight: 400;
+}
+
+/* ---------- Header ---------- */
+.ats-head {
+  position: relative;
+  padding: 18vh 4vw 8vh;
+  overflow: hidden;
+}
+
+.ats-head > :not(.blob) {
+  position: relative;
+  z-index: 1;
+}
+
+.ats-head h1 {
+  font-size: clamp(3rem, 11vw, 10rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+
+.ats-head h1 .ln {
+  display: block;
+  padding-bottom: 0.06em;
+  overflow: hidden;
+}
+
+.ats-head h1 .ch {
+  display: inline-block;
+}
+
+.lead {
+  max-width: 34ch;
+  margin-top: 4vh;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.ats-head .b1 {
+  width: 28vw;
+  height: 28vw;
+}
+
+/* ---------- Body ---------- */
+.ats-body {
+  padding: 4vh 4vw 14vh;
+}
+
+#gate h2 {
+  max-width: 14em;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+#panel {
+  position: relative;
+  max-width: 900px;
+}
+
+/* ---------- Step tracker ---------- */
+.steps {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 5vh;
+}
+
+/* grey line behind the numbers, blue fill grows along it */
+.steps-track {
+  position: absolute;
+  top: 17px;
+  left: 48px;
+  right: 48px;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(127, 127, 127, 0.25);
+  overflow: hidden;
+}
+
+.steps-track b {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--blue);
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 96px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  opacity: 0.45;
+  transition: opacity 0.4s;
+}
+
+.step i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 3px solid var(--line);
+  border-radius: 50%;
+  background: var(--bg);
+  font-style: normal;
+  transition: background 0.4s, color 0.4s, border-color 0.4s;
+}
+
+.step.on {
+  opacity: 1;
+}
+
+.step.on i {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+
+/* ---------- Drop zone ---------- */
+.drop {
+  --a: 0; /* angle of the spinning border, animated by GSAP */
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 290px;
+  padding: 32px;
+  border-radius: 32px;
+  background: var(--bg);
+  box-shadow: inset 0 0 0 3px rgba(127, 127, 127, 0.25);
+  text-align: center;
+  cursor: none;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* spinning comet-shaped border */
+.drop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from calc(var(--a) * 1deg),
+    transparent 0deg,
+    var(--blue) 120deg,
+    var(--sun) 240deg,
+    transparent 300deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* soft glow that follows the mouse */
+.drop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(260px circle at var(--mx) var(--my), rgba(58, 75, 255, 0.2), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.drop:hover::after,
+.drop.over::after {
+  opacity: 1;
+}
+
+.drop:focus-visible {
+  outline: 0;
+  box-shadow: inset 0 0 0 3px var(--blue);
+}
+
+.drop strong {
+  font-size: 1.5rem;
+  letter-spacing: -0.02em;
+  word-break: break-word;
+}
+
+#dropSub {
+  opacity: 0.7;
+}
+
+/* scanner line that sweeps up and down while the PDF is being read */
+.scan {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: linear-gradient(to bottom, transparent, rgba(58, 75, 255, 0.35), transparent);
+  opacity: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ---------- Round PDF icon ---------- */
+.drop-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 800;
+}
+
+/* rings that ripple outwards */
+.ring {
+  position: absolute;
+  inset: 0;
+  border: 3px solid var(--blue);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* check mark that draws itself after a successful upload */
+.check {
+  position: absolute;
+  inset: 20px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.check path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* ---------- Progress bar ---------- */
+.bar {
+  height: 8px;
+  margin-top: 28px;
+  border-radius: 8px;
+  background: rgba(127, 127, 127, 0.25);
+  opacity: 0;
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--blue), var(--sun));
+}
+
+#panel .btn:disabled {
+  opacity: 0.4;
+}
+
+#status {
+  min-height: 1.4em;
+  margin-top: 16px;
+}
+
+#status.err {
+  color: #e5483b;
+}
+
+/* ---------- Confetti ---------- */
+.confetti {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.c0 {
+  background: var(--blue);
+}
+
+.c1 {
+  background: var(--sun);
+}
+
+.c2 {
+  background: var(--fg);
+}
+
+/* ---------- Result ---------- */
+#result {
+  margin-top: 7vh;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2vw;
+}
+
+.fact {
+  padding: 24px 28px;
+  border-radius: 24px;
+  background: var(--bg2);
+  color: var(--fg2);
+}
+
+.fact:nth-child(1) {
+  box-shadow: inset 0 6px 0 var(--blue);
+}
+
+.fact:nth-child(2) {
+  box-shadow: inset 0 6px 0 var(--sun);
+}
+
+.fact:nth-child(3) {
+  box-shadow: inset 0 6px 0 var(--fg2);
+}
+
+.fact b {
+  display: block;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.fact span {
+  display: block;
+  margin-top: 8px;
+  opacity: 0.8;
+}
+
+.resbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 4vh;
+}
+
+.saved {
+  font-size: 0.95rem;
+  opacity: 0.7;
+}
+
+.btn.small {
+  margin-top: 0;
+  padding: 10px 22px;
+  font-size: 0.9rem;
+}
+
+#text {
+  max-height: 440px;
+  margin-top: 2vh;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--bg2);
+  color: var(--fg2);
+  font: 0.95rem/1.55 ui-monospace, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: auto;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 600px) {
+  .facts {
+    grid-template-columns: 1fr;
+  }
+
+  .step {
+    width: 76px;
+    font-size: 0.8rem;
+  }
+
+  .steps-track {
+    left: 38px;
+    right: 38px;
+  }
+}

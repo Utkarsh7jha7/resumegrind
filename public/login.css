@@ -1,0 +1,233 @@
+/* =========================================================
+   Login page styles (loaded after style.css)
+   ========================================================= */
+
+.auth {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: 100vh;
+}
+
+/* ---------- Left art panel ---------- */
+.auth-art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 14vh 4vw 8vh;
+  background: var(--blue);
+  color: #fff;
+  overflow: hidden;
+}
+
+.auth-art h1 {
+  position: relative;
+  font-size: clamp(3rem, 8vw, 8rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+
+.auth-art h1 .ln {
+  display: block;
+  padding-bottom: 0.06em;
+  overflow: hidden;
+}
+
+.auth-art h1 .ch {
+  display: inline-block;
+}
+
+.auth-art p {
+  position: relative;
+  max-width: 30ch;
+  margin-top: 4vh;
+  font-size: 1.15rem;
+  line-height: 1.4;
+}
+
+/* Floating shapes (colors adjusted for the blue panel) */
+.auth-art .b1 {
+  top: 6vh;
+  right: -8vw;
+  width: 26vw;
+  height: 26vw;
+  background: var(--sun);
+}
+
+.auth-art .b2 {
+  top: 20vh;
+  right: auto;
+  bottom: auto;
+  left: 8vw;
+  width: 10vw;
+  height: 10vw;
+  background: #12102B;
+}
+
+.auth-art .b3 {
+  top: 40vh;
+  right: 14vw;
+  bottom: auto;
+  width: 7vw;
+  height: 7vw;
+  border-color: #fff;
+}
+
+/* ---------- Right form panel ---------- */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12vh 6vw 8vh;
+  background: var(--bg);
+}
+
+.tabs {
+  position: relative;
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  padding-bottom: 10px;
+}
+
+.tab {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  opacity: 0.35;
+  transition: opacity 0.3s;
+}
+
+.tab.on {
+  opacity: 1;
+}
+
+.tabline {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--blue);
+}
+
+/* The pullable string under the tabs */
+.auth-form .string {
+  height: 60px;
+  margin-top: 8px;
+}
+
+.auth-form .string i {
+  left: 0;
+}
+
+.auth-form .string i + i {
+  left: auto;
+  right: 0;
+}
+
+/* ---------- Form fields ---------- */
+.field {
+  position: relative;
+  display: block;
+  margin-top: 26px;
+}
+
+.field span {
+  display: block;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+.field input {
+  width: 100%;
+  padding: 10px 2px;
+  border: 0;
+  border-bottom: 2px solid var(--line);
+  outline: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: 1.2rem;
+}
+
+/* Blue line that grows across the field on focus */
+.fline {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.auth-form .btn {
+  align-self: flex-start;
+  margin-top: 34px;
+}
+
+.auth-form .btn:disabled {
+  opacity: 0.6;
+}
+
+#afmsg {
+  min-height: 1.4em;
+  margin-top: 16px;
+}
+
+#afmsg.err {
+  color: #e5483b;
+}
+
+.home-link {
+  margin-top: 4vh;
+  width: max-content;
+  font-size: 0.95rem;
+  opacity: 0.7;
+}
+
+/* ---------- Logo link, top left ---------- */
+.back {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 4vw;
+  padding: 20px 0;
+  color: #fff;
+  font-weight: 800;
+  text-decoration: none;
+  mix-blend-mode: difference;
+  z-index: 40;
+}
+
+/* ---------- Page-change curtain (slides up after login) ---------- */
+#curtain {
+  position: fixed;
+  inset: 0;
+  background: var(--blue);
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 95;
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 800px) {
+  .auth {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-art {
+    min-height: 44vh;
+    padding-top: 16vh;
+  }
+
+  .auth-form {
+    padding: 6vh 6vw 10vh;
+  }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ResumeGrind</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="bar"></div><div class="cur"></div>
+<div id="loader"><span>Grind</span><span id="pct">0</span></div>
+<nav><span>ResumeGrind</span><div><a href="/login.html" id="navLogin">Login</a>
+<a href="/login.html#signup" id="navSignup">Signup</a><a href="#about">About</a><a href="#hello">Contact</a></div></nav>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <h1 aria-label="From resume to offer.">
+    <span class="ln">From resume</span><span class="ln">to <span class="serif">offer.</span></span>
+  </h1>
+  <p>ResumeGrind scores your resume, matches it to live jobs, hosts your mock interview and checks your code, all in one place.</p>
+  <div><a class="btn mag" href="#work">Check my resume</a></div>
+</header>
+
+<div class="string" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 50 Q500 50 1000 50"/></svg><i></i><i></i></div>
+
+<div class="marq" id="work"><div class="tr"><span>ATS scoring</span><span class="serif">Job matching</span><span>Live interviews</span><span class="serif">Coding practice</span><span>ATS scoring</span><span class="serif">Job matching</span><span>Live interviews</span><span class="serif">Coding practice</span></div></div>
+
+<section class="about" id="about">
+  <p id="scrub">ResumeGrind reads your resume once and uses that understanding everywhere. It scores your resume, finds live jobs that fit, hosts your mock interview and judges your code.</p>
+</section>
+
+<div class="string" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 50 Q500 50 1000 50"/></svg><i></i><i></i></div>
+
+<section class="cards">
+  <article class="card"><div class="dot"></div><div><h3>ATS Score</h3><small>A fine-tuned DistilBERT model rates your resume from 0 to 100, so you know what to fix first.</small></div></article>
+  <article class="card"><div class="dot"></div><div><h3>Job Match</h3><small>Your resume is compared with live postings from Adzuna, Greenhouse and Lever, ranked by similarity.</small></div></article>
+  <article class="card"><div class="dot"></div><div><h3>Practice</h3><small>Live video interviews with screen sharing, plus a sandboxed editor with company-tagged coding problems.</small></div></article>
+</section>
+
+<div class="string" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 50 Q500 50 1000 50"/></svg><i></i><i></i></div>
+
+<section class="stats">
+  <div><b data-n="100">0</b><span>maximum ATS score</span></div>
+  <div><b data-n="384">0</b><span>dimensions in every resume embedding</span></div>
+  <div><b data-n="4">0</b><span>connected modules, one resume</span></div>
+</section>
+
+<footer class="end" id="hello">
+  <h2>Ready for<br>the <span class="serif">grind?</span></h2>
+  <form id="cf" novalidate>
+    <input name="name" placeholder="Your name" autocomplete="name" required>
+    <input name="email" type="email" placeholder="Email" autocomplete="email" required>
+    <textarea name="message" rows="3" placeholder="Tell us your feedback or question" required></textarea>
+    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn mag" type="submit">Send message</button>
+    <p id="cfmsg" role="status"></p>
+  </form>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

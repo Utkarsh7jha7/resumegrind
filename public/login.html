@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Login | ResumeGrind</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/login.css">
+</head>
+<body>
+<div class="cur"></div>
+<div id="curtain"></div>
+<a class="back" href="/">ResumeGrind</a>
+
+<main class="auth">
+
+  <section class="auth-art">
+    <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+    <h1 aria-label="Welcome back.">
+      <span class="ln">Welcome</span><span class="ln"><span class="serif">back.</span></span>
+    </h1>
+    <p>Log in to see your ATS score, live job matches and interview sessions.</p>
+  </section>
+
+  <section class="auth-form">
+    <div class="tabs">
+      <button type="button" class="tab on" data-mode="login">Login</button>
+      <button type="button" class="tab" data-mode="signup">Signup</button>
+      <span class="tabline"></span>
+    </div>
+
+    <div class="string" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 50 Q500 50 1000 50"/></svg><i></i><i></i></div>
+
+    <form id="af" novalidate>
+      <label class="field">
+        <span>Username</span>
+        <input name="username" autocomplete="username" required>
+        <i class="fline"></i>
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input name="password" type="password" autocomplete="current-password" required>
+        <i class="fline"></i>
+      </label>
+      <button class="btn mag" type="submit" id="submitBtn">Login</button>
+      <p id="afmsg" role="status"></p>
+    </form>
+
+    <a class="home-link" href="/">Back to home</a>
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="/login.js"></script>
+</body>
+</html>

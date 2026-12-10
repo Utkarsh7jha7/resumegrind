@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ATS Score | ResumeGrind</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/ats.css">
+</head>
+<body>
+<div class="cur"></div>
+<a class="back" href="/">ResumeGrind</a>
+<div class="who" id="who"></div>
+
+<header class="ats-head">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <h1 aria-label="Drop your resume.">
+    <span class="ln">Drop your</span><span class="ln"><span class="serif">resume.</span></span>
+  </h1>
+  <p class="lead">Upload a PDF. We read the text out of it and save it to your account, ready for scoring.</p>
+</header>
+
+<div class="string" aria-hidden="true"><svg viewBox="0 0 1000 100" preserveAspectRatio="none"><path d="M0 50 Q500 50 1000 50"/></svg><i></i><i></i></div>
+
+<main class="ats-body">
+
+  <section id="gate" hidden>
+    <h2>Log in to upload your resume.</h2>
+    <a class="btn mag" href="/login.html?next=/ats.html">Login</a>
+  </section>
+
+  <section id="panel" hidden>
+
+    <div class="steps" role="list" aria-label="Progress">
+      <div class="steps-track"><b id="stepsFill"></b></div>
+      <div class="step on" role="listitem"><i>1</i><span>Choose file</span></div>
+      <div class="step" role="listitem"><i>2</i><span>Read text</span></div>
+      <div class="step" role="listitem"><i>3</i><span>Saved</span></div>
+    </div>
+
+    <label id="drop" class="drop" for="file" tabindex="0">
+      <input id="file" type="file" accept="application/pdf,.pdf" hidden>
+      <span class="scan" aria-hidden="true"></span>
+      <span class="drop-icon" id="dropIcon">
+        <i class="ring"></i><i class="ring"></i>
+        <span class="label">PDF</span>
+        <svg class="check" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+      </span>
+      <strong id="dropTitle">Drag your resume here</strong>
+      <span id="dropSub">or click to choose a PDF (5 MB max)</span>
+    </label>
+
+    <div class="bar"><i id="barfill"></i></div>
+    <button class="btn mag" id="send" type="button" disabled>Extract text</button>
+    <p id="status" role="status"></p>
+
+    <div id="result" hidden>
+      <div class="facts">
+        <div class="fact"><b id="fPages">0</b><span>pages</span></div>
+        <div class="fact"><b id="fWords">0</b><span>words</span></div>
+        <div class="fact"><b id="fChars">0</b><span>characters</span></div>
+      </div>
+      <div class="resbar">
+        <p class="saved" id="saved"></p>
+        <button class="btn small mag" id="copy" type="button">Copy text</button>
+      </div>
+      <pre id="text"></pre>
+    </div>
+
+  </section>
+
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="/ats.js"></script>
+</body>
+</html>

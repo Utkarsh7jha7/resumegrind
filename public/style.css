@@ -1,0 +1,455 @@
+/* =========================================================
+   Strand Studio styles
+   ========================================================= */
+
+/* ---------- Colors (light by default, dark follows the device) ---------- */
+:root {
+  --bg: #ECE9FF;
+  --bg2: #12102B;
+  --fg: #12102B;
+  --fg2: #ECE9FF;
+  --line: #12102B;
+  --blue: #3A4BFF;
+  --sun: #FFD23F;
+
+  /* keeps content clear of phone notches / status bars */
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12102B;
+    --bg2: #ECE9FF;
+    --fg: #ECE9FF;
+    --fg2: #12102B;
+    --line: #ECE9FF;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #12102B;
+  --bg2: #ECE9FF;
+  --fg: #ECE9FF;
+  --fg2: #12102B;
+  --line: #ECE9FF;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+a,
+button {
+  color: inherit;
+  font: inherit;
+  cursor: none;
+}
+
+.serif {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Touch devices: show the normal cursor, hide the custom one */
+@media (hover: none) {
+  body {
+    cursor: auto;
+  }
+
+  .cur {
+    display: none;
+  }
+}
+
+/* ---------- Scroll progress bar ---------- */
+#bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--blue);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  z-index: 50;
+}
+
+/* ---------- Custom cursor ---------- */
+.cur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--sun);
+  mix-blend-mode: difference;
+  pointer-events: none;
+  z-index: 99;
+}
+
+/* ---------- Preloader ---------- */
+#loader {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 4vw;
+  background: var(--blue);
+  color: #fff;
+  font-size: clamp(4rem, 18vw, 14rem);
+  font-weight: 800;
+  line-height: 0.8;
+  z-index: 90;
+}
+
+/* ---------- Navigation ---------- */
+nav {
+  position: fixed;
+  top: env(safe-area-inset-top, 0px);
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 4vw;
+  color: #fff;
+  font-weight: 800;
+  mix-blend-mode: difference;
+  z-index: 40;
+}
+
+nav a {
+  margin-left: 24px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 14vh 4vw 8vh;
+  overflow: hidden;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 13vw, 12rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+}
+
+.hero h1 .ln {
+  display: block;
+  padding-bottom: 0.06em;
+  overflow: hidden;
+}
+
+.hero h1 .ch {
+  display: inline-block;
+}
+
+.hero p {
+  max-width: 34ch;
+  margin-top: 5vh;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+/* Floating shapes */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.b1 {
+  top: 8vh;
+  right: -6vw;
+  width: 36vw;
+  height: 36vw;
+  background: var(--blue);
+}
+
+.b2 {
+  right: 26vw;
+  bottom: 10vh;
+  width: 14vw;
+  height: 14vw;
+  background: var(--sun);
+}
+
+.b3 {
+  right: 10vw;
+  bottom: 32vh;
+  width: 9vw;
+  height: 9vw;
+  border: 3px solid var(--fg);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  position: relative;
+  display: inline-block;
+  margin-top: 4vh;
+  padding: 18px 34px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+/* ---------- String page break ---------- */
+.string {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100px;
+  touch-action: none;
+  z-index: 5;
+}
+
+.string svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.string path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+/* The two knots at each end of the string */
+.string i {
+  position: absolute;
+  top: 50%;
+  left: 4vw;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border: 3px solid var(--line);
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.string i + i {
+  left: auto;
+  right: 4vw;
+}
+
+/* ---------- Marquee ---------- */
+.marq {
+  padding: 2.2vw 0;
+  background: var(--blue);
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.marq .tr {
+  display: inline-flex;
+  font-size: clamp(2.5rem, 8vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.marq span {
+  padding-right: 3vw;
+}
+
+/* ---------- About ---------- */
+.about {
+  padding: 16vh 4vw;
+}
+
+.about p {
+  max-width: 22em;
+  font-size: clamp(1.8rem, 4.6vw, 4.4rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+}
+
+.about .w {
+  display: inline-block;
+  margin-right: 0.22em;
+  opacity: 0.14;
+}
+
+/* ---------- Cards ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2vw;
+  padding: 6vh 4vw 14vh;
+  perspective: 900px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 340px;
+  padding: 32px;
+  border-radius: 28px;
+  background: var(--bg2);
+  color: var(--fg2);
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card h3 {
+  font-size: 2.2rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.card small {
+  display: block;
+  margin-top: 14px;
+  font-size: 1rem;
+  line-height: 1.4;
+  opacity: 0.8;
+}
+
+.card .dot {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--blue);
+}
+
+.card:nth-child(2) .dot {
+  border-radius: 14px;
+  background: var(--sun);
+}
+
+.card:nth-child(3) .dot {
+  border-radius: 50% 0 50% 0;
+}
+
+/* ---------- Stats ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 4vw;
+  padding: 10vh 4vw;
+}
+
+.stats b {
+  display: block;
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.stats span {
+  font-size: 1.05rem;
+}
+
+/* ---------- Footer / contact ---------- */
+.end {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 80vh;
+  padding: 10vh 4vw;
+  background: var(--bg2);
+  color: var(--fg2);
+  overflow: hidden;
+}
+
+.end h2 {
+  font-size: clamp(3rem, 11vw, 10rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+}
+
+.end .btn {
+  background: var(--sun);
+  color: #12102B;
+}
+
+#cf {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  width: min(560px, 100%);
+  margin-top: 5vh;
+}
+
+#cf input,
+#cf textarea {
+  width: 100%;
+  padding: 12px 2px;
+  border: 0;
+  border-bottom: 2px solid var(--fg2);
+  outline: 0;
+  background: transparent;
+  color: var(--fg2);
+  font: inherit;
+  resize: none;
+}
+
+#cf input:focus,
+#cf textarea:focus {
+  border-color: var(--sun);
+}
+
+#cf ::placeholder {
+  color: var(--fg2);
+  opacity: 0.55;
+}
+
+#cf .btn {
+  justify-self: start;
+  margin-top: 10px;
+}
+
+#cfmsg {
+  min-height: 1.4em;
+}
+
+/* Hidden spam-trap field (real visitors never see or fill it) */
+.hp {
+  position: absolute;
+  left: -9999px;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}

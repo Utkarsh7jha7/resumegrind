@@ -1,0 +1,8 @@
+{
+  "name": "strand-studio",
+  "version": "2.0.0",
+  "description": "Strand Studio landing page: zero-dependency Node server",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "engines": { "node": ">=20.12" }
+}
